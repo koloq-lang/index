@@ -1,6 +1,6 @@
 [package]
 signers = ["ed25519:0bf890c1dea941519f721e177d6b104d31a7ba8c5fef6d222ccfe45d1b8d4909"]
-description = "A greeting: the example application of the Koloq package index"
+description = "A greeting: the example application of the Koloq staging index"
 owners = ["github:JeromeDaniel"]
 
 [[versions]]
@@ -17,3 +17,9 @@ profile  = "release"
 abi      = "koloq-1+f8;1.0.0-rc.1"
 signer   = "ed25519:0bf890c1dea941519f721e177d6b104d31a7ba8c5fef6d222ccfe45d1b8d4909"
 programs = ["hello"]
+
+[[versions]]
+version  = "0.1.1"
+source   = "git+https://github.com/koloq-lang/hello-koloq?rev=4d31862aa63639b17202cd369351698ebbafd197"
+resolved = "4d31862aa63639b17202cd369351698ebbafd197"
+checksum = "kqsum2:0000000000000000000000000000000000000000000000000000000000000000"
