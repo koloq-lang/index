@@ -1,5 +1,6 @@
 [package]
 description = "The OpenAI provider of the `ai` module: the Chat Completions API, OpenAI's and every compatible server's"
+owners = ["github:JeromeDaniel"]
 
 [[versions]]
 version  = "0.1.0"

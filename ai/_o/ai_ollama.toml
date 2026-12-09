@@ -1,5 +1,6 @@
 [package]
 description = "The Ollama provider of the `ai` module: local models through Ollama's own API"
+owners = ["github:JeromeDaniel"]
 
 [[versions]]
 version  = "0.1.0"

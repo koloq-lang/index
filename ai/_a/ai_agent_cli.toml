@@ -1,5 +1,6 @@
 [package]
 description = "Drives the command-line programs of AI assistants (Claude Code, Antigravity) as stream-json sessions, or any agent through the Agent Client Protocol, for the ai module"
+owners = ["github:JeromeDaniel"]
 
 [[versions]]
 version  = "0.2.1"
