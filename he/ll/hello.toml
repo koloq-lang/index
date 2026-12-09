@@ -11,7 +11,7 @@ checksum = "kqsum2:4c2c448f840baa041eb4ffa7a8f2829c2b53effc8d1e885099f287643836c
 mirror   = "https://github.com/koloq-lang/index/releases/download/hello/hello-0.1.0-src.tar.gz"
 
 [[versions.kqp]]
-urls     = ["https://github.com/koloq-lang/hello-koloq/releases/download/v0.1.0/hello-0.1.0.kqp"]
+urls     = ["https://github.com/koloq-lang/hello-koloq/releases/download/v0.1.0/hello-0.1.0.kqp", "https://github.com/koloq-lang/index/releases/download/hello/hello-0.1.0.kqp"]
 checksum = "sha256:d9271a4a6ef1471f3873c98ede38bedf2ad9185d99e48c68655b4d4ccefacc9e"
 profile  = "release"
 abi      = "koloq-1+f8;1.0.0-rc.1"
