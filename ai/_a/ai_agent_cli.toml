@@ -1,0 +1,8 @@
+[package]
+description = "Drives the command-line programs of AI assistants (Claude Code, Antigravity) as stream-json sessions, or any agent through the Agent Client Protocol, for the ai module"
+
+[[versions]]
+version  = "0.2.1"
+source   = "git+https://github.com/koloq-lang/packages?tag=ai/ai_agent_cli/v0.2.1&subdir=ai/ai_agent_cli"
+resolved = "3949c0f202b624fb45af35b3d66ca497d04f120a"
+checksum = "kqsum2:171c34ebef5790bb2bc540068964380b800f7f24c687eedefb462b037bdf7d33"
