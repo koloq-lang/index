@@ -1,0 +1,8 @@
+[package]
+description = "The OpenAI provider of the `ai` module: the Chat Completions API, OpenAI's and every compatible server's"
+
+[[versions]]
+version  = "0.1.0"
+source   = "git+https://github.com/koloq-lang/packages?tag=ai/ai_openai/v0.1.0&subdir=ai/ai_openai"
+resolved = "3949c0f202b624fb45af35b3d66ca497d04f120a"
+checksum = "kqsum2:c83a60ea703d646922f4745659fbd153f62165829241ba8e6b24e3aff31ccca0"
