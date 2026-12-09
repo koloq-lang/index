@@ -27,15 +27,21 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/koloq-toolchain
+      # The checkout is the pull request merged into the base branch as it is now: its
+      # first parent is that base. The event's base.sha is the base when the pull request
+      # was last pushed to, which the base branch may have left since: compared with it,
+      # the base's own later commits would count as the pull request's changes.
+      - name: The base the pull request is merged into
+        run: echo "BASE=$(git rev-parse HEAD^1)" >>"$GITHUB_ENV"
       # Two passes (koloq spec 6.31 rule 6): everything the check downloads first, then
       # the builds with no network at all (5.10 rule 8).
       - name: koloq index check, fetching
-        run: koloq index check . --base "${{ github.event.pull_request.base.sha }}" --verify-build --fetch-only --work "$RUNNER_TEMP/index-check"
+        run: koloq index check . --base "$BASE" --verify-build --fetch-only --work "$RUNNER_TEMP/index-check"
       - name: The network is cut
         run: sh .github/scripts/offline.sh sh -c 'if getent hosts github.com >/dev/null; then echo "the network is reachable"; exit 1; fi'
       - name: koloq index check, building without the network
-        run: sh .github/scripts/offline.sh koloq index check . --base "${{ github.event.pull_request.base.sha }}" --verify-build --offline --work "$RUNNER_TEMP/index-check"
+        run: sh .github/scripts/offline.sh koloq index check . --base "$BASE" --verify-build --offline --work "$RUNNER_TEMP/index-check"
       - name: Ownership
         env:
           AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: sh .github/scripts/owners.sh "${{ github.event.pull_request.base.sha }}" "$AUTHOR"
+        run: sh .github/scripts/owners.sh "$BASE" "$AUTHOR"
