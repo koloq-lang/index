@@ -47,9 +47,9 @@ Packages are added by pull request (`koloq publish`); the checks run
   package with a problem, addressed to its owners, closed once fixed; after four weeks,
   an original URL that a mirror backs is removed from `urls` (`.github/scripts/report.sh`).
 
-They run with the toolchain the repository variables `KOLOQ_TOOLCHAIN_URL` and
-`KOLOQ_TOOLCHAIN_SHA256` name: the archive of the latest published release of
-[koloq-lang/koloq](https://github.com/koloq-lang/koloq), and its SHA-256. Changes to
+They run with the toolchain `.github/toolchain.env` names: the archive of the latest
+published release of [koloq-lang/koloq](https://github.com/koloq-lang/koloq), and its
+SHA-256. A new release changes that file, in a commit of the organisation. Changes to
 `.github/` are pushed by the organisation, not by pull request (`index check` accepts only
 the packages' files, `names` and `index.toml`).
 

@@ -1,19 +1,19 @@
 name: Koloq toolchain
 description: >
   Installs the Koloq toolchain the index's checks run with (koloq spec 6.31 rule 4: the
-  latest published one), from the archive the repository variables name, checked against
+  latest published one), from the archive `.github/toolchain.env` names, checked against
   its SHA-256. The archive holds `bin/` (kqvm, koloq, kqc, ...) and `lib/` (the standard
   library), as a built toolchain's directory does.
 runs:
   using: composite
   steps:
     - shell: bash
-      env:
-        URL: ${{ vars.KOLOQ_TOOLCHAIN_URL }}
-        SHA256: ${{ vars.KOLOQ_TOOLCHAIN_SHA256 }}
       run: |
         set -euo pipefail
-        [ -n "$URL" ] && [ -n "$SHA256" ] || { echo "KOLOQ_TOOLCHAIN_URL and KOLOQ_TOOLCHAIN_SHA256 must both be set"; exit 1; }
+        conf="$GITHUB_WORKSPACE/.github/toolchain.env"
+        URL="$(sed -n 's/^KOLOQ_TOOLCHAIN_URL=//p' "$conf")"
+        SHA256="$(sed -n 's/^KOLOQ_TOOLCHAIN_SHA256=//p' "$conf")"
+        [ -n "$URL" ] && [ -n "$SHA256" ] || { echo "$conf must name KOLOQ_TOOLCHAIN_URL and KOLOQ_TOOLCHAIN_SHA256"; exit 1; }
         dir="$RUNNER_TEMP/koloq"
         mkdir -p "$dir"
         curl -fsSL --retry 3 -o "$RUNNER_TEMP/koloq.tar.gz" "$URL"

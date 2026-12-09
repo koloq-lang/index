@@ -3,7 +3,7 @@
 # package, rather than a separate mirror repository), and named in the index, in a
 # commit of its own. A push by this workflow's token starts no other workflow.
 #
-# Inactive until the repository variable KOLOQ_TOOLCHAIN_URL is set (see check.yml).
+# The toolchain is the one .github/toolchain.env names (see check.yml).
 # By hand: Actions -> mirror -> Run workflow mirrors every package.
 name: mirror
 on:
@@ -18,7 +18,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   mirror:
-    if: vars.KOLOQ_TOOLCHAIN_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

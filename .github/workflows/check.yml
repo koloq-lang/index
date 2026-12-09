@@ -1,8 +1,8 @@
 # The checks of a pull request to the index (koloq spec 5.10 rules 2 to 4 and 8, 6.31).
 #
-# Inactive until the repository variable KOLOQ_TOOLCHAIN_URL is set (with
-# KOLOQ_TOOLCHAIN_SHA256): the archive of the latest published toolchain, from the
-# releases of koloq-lang/koloq.
+# The toolchain is the one .github/toolchain.env names: the archive of the latest published
+# release of koloq-lang/koloq. A file of the repository, not a repository variable: a pull
+# request from a fork gets none of those.
 #
 # Safety: `pull_request`, never `pull_request_target`: the job has no secret and a
 # read-only token, even for a fork's pull request. `index check` compiles the new
@@ -19,7 +19,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   index:
-    if: vars.KOLOQ_TOOLCHAIN_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

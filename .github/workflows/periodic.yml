@@ -5,7 +5,7 @@
 # one issue per package with a problem, addressed to its owners, closed once fixed;
 # after four weeks, an original URL that a mirror backs is removed from `urls`.
 #
-# Inactive until the repository variable KOLOQ_TOOLCHAIN_URL is set (see check.yml).
+# The toolchain is the one .github/toolchain.env names (see check.yml).
 name: periodic
 on:
   schedule:
@@ -16,7 +16,6 @@ permissions:
   issues: write
 jobs:
   remote:
-    if: vars.KOLOQ_TOOLCHAIN_URL != ''
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
